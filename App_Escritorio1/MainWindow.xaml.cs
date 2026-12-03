@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using App_Escritorio1.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +17,14 @@ namespace App_Escritorio1
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow(FacturasViewModel vm)
         {
             InitializeComponent();
+
+            DataContext = vm;
+
+            // Carga el combo de países al abrir la ventana
+            Loaded += async (_, _) => await vm.CargarPaisesCommand.ExecuteAsync(null);
         }
     }
 }
